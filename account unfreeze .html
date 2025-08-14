@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Password Contact Zakarya (Admin)</title>
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#0f172a; --muted:#94a3b8; --text:#e5e7eb;
+      --accent:#22d3ee; --accent-2:#38bdf8; --ring:rgba(34,211,238,.35);
+      --radius:20px; --shadow:0 12px 40px rgba(0,0,0,.45);
+      --ok:#10b981; --warn:#f59e0b; --bad:#ef4444;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    html,body{height:100%}
+    body{
+      margin:0;line-height:1.6;color:var(--text);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Helvetica,Arial;
+      background:
+        radial-gradient(1000px 600px at 10% -10%, #1f2937 0%, transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, #0ea5e9 0%, transparent 55%),
+        linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+    }
+    a{color:var(--accent-2);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{min-height:100%;display:grid;place-items:center;padding:24px}
+    .card{width:min(760px,96vw);background:linear-gradient(180deg, rgba(17,24,39,.9), rgba(17,24,39,.7));
+      border:1px solid rgba(148,163,184,.25);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+    .eyebrow{color:var(--accent);font-size:14px;letter-spacing:1.4px;text-transform:uppercase}
+    h1{margin:6px 0 10px;font-size:clamp(22px,4.5vw,34px)}
+    .muted{color:var(--muted)}
+    .grid{display:grid;gap:14px;margin-top:14px}
+    .two{grid-template-columns:1fr 1fr}
+    @media (max-width:640px){.two{grid-template-columns:1fr}}
+    label{font-weight:700}
+    .input, .btn{font:inherit;color:var(--text)}
+    .input{width:100%;background:#0b1220;border:1px solid rgba(148,163,184,.35);border-radius:14px;padding:12px 14px}
+    .input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--ring)}
+    .btn{cursor:pointer;border-radius:999px;padding:12px 18px;border:1px solid rgba(148,163,184,.35);
+      background:linear-gradient(90deg,#06b6d4,#22d3ee,#38bdf8);background-size:200% 100%;
+      color:#04151f;font-weight:900;letter-spacing:.3px;transition:.25s transform, .25s filter, .6s background-position}
+    .btn:hover{filter:brightness(1.06);background-position:100% 0}
+    .btn:active{transform:scale(.98)}
+    .btn.secondary{background:linear-gradient(90deg,#f59e0b,#f97316,#fb7185);color:#1b0b02}
+    .status{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid rgba(148,163,184,.25);background:rgba(2,6,23,.45)}
+    .ok{border-color:rgba(16,185,129,.45)}
+    .bad{border-color:rgba(239,68,68,.45)}
+    .clock{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px dashed rgba(148,163,184,.35);border-radius:14px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#07111d;border:1px solid rgba(148,163,184,.25)}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace}
+    footer{margin-top:18px;text-align:center;color:var(--muted);font-size:14px}
+    .hint{font-size:13px;color:var(--muted)}
+    .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    [data-screen]{display:none}
+    [data-screen].active{display:block}
+    .loader{width:64px;height:64px;border-radius:999px;border:6px solid rgba(56,189,248,.25);
+      border-top-color:#38bdf8;animation:spin 1s linear infinite;margin:0 auto 10px auto}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .progress{height:10px;border-radius:999px;background:#0b1220;border:1px solid rgba(148,163,184,.3);overflow:hidden}
+    .bar{height:100%;width:0%;background:linear-gradient(90deg,#06b6d4,#22d3ee,#38bdf8);animation:progress 20s ease-in-out forwards}
+    @keyframes progress{to{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <div class="eyebrow">TIKTOK ACCOUNT TOOL</div>
+      <h1>2025 FILE</h1>
+      <p class="muted">File : <span class="kbd">LAST UPDATE </span>AUGUST 1</p>
+
+      <section id="screen-login" data-screen class="active">
+        <div class="grid" style="margin-top:10px">
+          <div class="clock">
+            <div>
+              <div class="hint">Current time</div>
+              <div id="now" class="kbd" style="font-size:20px"></div>
+            </div>
+            <div>
+              <div class="hint">EXPIRE ON</div>
+              <div id="tp" class="pill kbd" style="font-size:18px"></div>
+            </div>
+          </div>
+        </div>
+        <form id="loginForm" class="grid" autocomplete="off">
+          <div class="two grid">
+            <div>
+              <label for="user">Username</label>
+              <input class="input" id="user" name="user" required placeholder="ENTER USERNAME" />
+            </div>
+            <div>
+              <label for="pass">Password</label>
+              <input class="input kbd" id="pass" name="pass" inputmode="numeric" pattern="[0-9]{4}" placeholder="ENTER PASSWORD" required />
+              <div class="hint">RESELLER ID → <span class="kbd">DJE09303</span></div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn" type="submit">Login</button>
+            <a class="btn secondary" id="registerBtn" href="#">Register on WhatsApp</a>
+          </div>
+          <div id="msg" class="status" hidden></div>
+        </form>
+      </section>
+
+      <section id="screen-tiktok" data-screen>
+        <h2 style="margin:0 0 8px">Enter your TikTok username</h2>
+        <form id="tiktokForm" class="grid" autocomplete="off">
+          <div>
+            <label for="tt">HERE</label>
+            <input class="input" id="tt" name="tt" required placeholder="Example: @YOUR ID" />
+          </div>
+          <div class="row">
+            <button class="btn" type="submit">UNFREEZE</button>
+            <button class="btn secondary" type="button" id="backToLogin1">BACK</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="screen-loading" data-screen>
+        <div class="loader"></div>
+        <div class="progress"><div class="bar"></div></div>
+        <p class="muted" style="text-align:center;margin-top:8px">Processing… Please wait</p>
+      </section>
+
+      <section id="screen-congrats" data-screen>
+        <h2 style="margin:0 0 8px">🎉 Congratulations!</h2>
+        <p class="muted">Your request has been received. You will be redirected to the login page shortly.</p>
+        <div class="row" style="justify-content:center;margin-top:6px">
+          <button class="btn" id="goHomeNow" type="button">Go Back Now</button>
+        </div>
+      </section>
+
+      <footer>
+        <div class="hint">ALL RIGHTS RESERVED <b>©</b>2025.</div>
+      </footer>
+    </main>
+  </div>
+
+<script>
+  var VALID_USERNAME = "ADMIN";
+  var CASE_SENSITIVE = false;
+  var WHATSAPP_NUMBER_E164 = "923349303525";
+  var AUTO_RETURN_MS = 3500;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function currentTimePassword(d) { if(!d) d = new Date(); return pad2(d.getHours()) + pad2(d.getMinutes()); }
+  function formatClock(d) { if(!d) d = new Date(); return pad2(d.getHours()) + ":" + pad2(d.getMinutes()) + ":" + pad2(d.getSeconds()); }
+
+  var nowEl = document.getElementById('now');
+  var tpEl  = document.getElementById('tp');
+  var screens = {
+    login: document.getElementById('screen-login'),
+    tiktok: document.getElementById('screen-tiktok'),
+    loading: document.getElementById('screen-loading'),
+    congrats: document.getElementById('screen-congrats')
+  };
+
+  function show(screen) {
+    for(var key in screens) { screens[key].classList.remove('active'); }
+    screens[screen].classList.add('active');
+  }
+
+  function tick() {
+    var d = new Date();
+    nowEl.textContent = formatClock(d);
+    tpEl.textContent = currentTimePassword(d);
+  }
+  tick(); setInterval(tick, 1000);
+
+  var registerBtn = document.getElementById('registerBtn');
+  registerBtn.addEventListener('click', function(e){
+    e.preventDefault();
+    var url = "https://wa.me/" + WHATSAPP_NUMBER_E164 + "?text=" + encodeURIComponent("Hello Admin, I need a key.");
+    window.open(url, "_blank"); // iOS-friendly way
+  });
+
+  var loginForm = document.getElementById('loginForm');
+  var msg = document.getElementById('msg');
+  var passEl = document.getElementById('pass');
+
+  function showMessage(text, ok){
+    if(ok === undefined) ok = false;
+    msg.hidden = false;
+    msg.textContent = text;
+    msg.classList.toggle('ok', ok);
+    msg.classList.toggle('bad', !ok);
+    msg.setAttribute('role','alert');
+  }
+
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var u = document.getElementById('user').value.trim();
+    var p = passEl.value.trim();
+    var userOk = CASE_SENSITIVE ? (u === VALID_USERNAME) : (u.toLowerCase() === VALID_USERNAME.toLowerCase());
+    var passOk = (p === currentTimePassword());
+
+    if(userOk && passOk){
+      show('tiktok');
+      msg.hidden = true;
+      loginForm.reset();
+    } else {
+      showMessage('❌ Invalid username or password', false);
+    }
+  });
+
+  var ttForm = document.getElementById('tiktokForm');
+  var back1 = document.getElementById('backToLogin1');
+  var returnTimer;
+
+  back1.addEventListener('click', function(){ show('login'); });
+
+  ttForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = document.getElementById('tt').value.trim();
+    if(!val){ return; }
+    show('loading');
+    setTimeout(function(){
+      show('congrats');
+      returnTimer = setTimeout(function(){ show('login'); }, AUTO_RETURN_MS);
+    }, 20000);
+  });
+
+  document.getElementById('goHomeNow').addEventListener('click', function(){
+    if(returnTimer) clearTimeout(returnTimer);
+    show('login');
+  });
+
+  passEl.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.target.value){
+      e.preventDefault();
+      e.target.value = currentTimePassword();
+    }
+  });
+</script>
+</body>
+</html>
